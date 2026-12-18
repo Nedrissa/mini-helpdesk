@@ -64,7 +64,7 @@ HTML, CSS y JavaScript, sin frameworks ni servicios externos. La lógica del dom
 
 ## Alcance
 
-Es una **demo local de un solo navegador**, sin servidor de datos, cuentas, autenticación ni colaboración entre agentes. No introduce datos personales reales. Borrar los datos del navegador elimina la información almacenada; una exportación permite conservarla. Las pestañas simultáneas no se sincronizan: utiliza una sola pestaña para editar.
+Es una **demo local de un solo navegador**, sin servidor de datos, cuentas, autenticación ni colaboración entre agentes. Usa solo datos ficticios. Borrar los datos del navegador elimina la información almacenada; una exportación permite conservarla. Las pestañas simultáneas no se sincronizan: utiliza una sola pestaña para editar.
 
 El proyecto SQL es un ejercicio independiente: esta versión del gestor **no se conecta a MySQL**. Un siguiente paso sería una API con autenticación y almacenamiento centralizado.
 
