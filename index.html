@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clara Desk: proyecto de portfolio de gestión de consultas e incidencias con filtros, prioridades e historial.">
+  <meta name="theme-color" content="#183e42">
+  <title>Clara Desk · Consultas e incidencias</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <aside class="sidebar" aria-label="Menú principal">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">c<span></span></span><span>clara<span class="brand-light">desk</span></span></a>
+    <div class="workspace"><span class="workspace-icon" aria-hidden="true">C</span><div>Mi espacio de soporte<small>Proyecto de portfolio</small></div><span class="workspace-dot" aria-hidden="true"></span></div>
+    <p class="nav-label">ESPACIO DE TRABAJO</p>
+    <nav>
+      <a class="nav-item selected" href="#main" aria-current="page"><span data-icon="inbox"></span>Consultas e incidencias <span id="nav-count" class="nav-count">6</span></a>
+      <a class="nav-item" href="https://github.com/Nedrissa/guias-soporte"><span data-icon="book"></span>Guías de soporte <span aria-hidden="true">↗</span></a>
+      <a class="nav-item" href="https://github.com/Nedrissa/base-datos-soporte"><span data-icon="database"></span>Proyecto SQL <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="sidebar-tip"><span data-icon="spark"></span><strong>Un buen soporte empieza escuchando.</strong><p>Registra el contexto, prioriza y acompaña cada consulta hasta su resolución.</p></div>
+    <a class="author" href="https://github.com/Nedrissa"><span class="avatar">LM</span><span>Libia María<small>Estudiante de DAW</small></span><span aria-hidden="true">↗</span></a>
+  </aside>
+  <div class="page">
+    <header class="topbar"><div><span class="breadcrumb">Espacio de trabajo</span><span aria-hidden="true"> / </span><strong>Consultas</strong></div><span class="demo-tag"><span></span>Demo interactiva</span></header>
+    <main id="main">
+      <section class="heading-row" aria-labelledby="page-title"><div><p class="eyebrow">ATENCIÓN AL CLIENTE, CON CLARIDAD</p><h1 id="page-title">Cada consulta, bajo control<span>.</span></h1><p class="intro">Organiza las solicitudes y da a cada persona el seguimiento que necesita.</p></div><button id="new-ticket" class="button primary"><span data-icon="plus"></span>Nueva consulta</button></section>
+      <div id="storage-warning" class="notice" role="alert" hidden></div>
+      <section class="stats" aria-label="Resumen de consultas">
+        <article class="stat"><div class="stat-top"><span>Abiertas</span><span class="stat-icon coral" data-icon="inbox"></span></div><div class="stat-bottom"><strong id="stat-open">0</strong><small>Pendientes de atender</small></div></article>
+        <article class="stat"><div class="stat-top"><span>En curso</span><span class="stat-icon blue" data-icon="clock"></span></div><div class="stat-bottom"><strong id="stat-active">0</strong><small>Ya estamos en ello</small></div></article>
+        <article class="stat"><div class="stat-top"><span>Resueltas</span><span class="stat-icon green" data-icon="check"></span></div><div class="stat-bottom"><strong id="stat-resolved">0</strong><small>Consultas completadas</small></div></article>
+        <article class="stat urgent-stat"><div class="stat-top"><span>Prioridad alta</span><span class="stat-icon amber" data-icon="flag"></span></div><div class="stat-bottom"><strong id="stat-urgent">0</strong><small>Activas que requieren atención</small></div></article>
+      </section>
+      <section class="tickets-panel" aria-labelledby="tickets-title">
+        <div class="panel-title"><div><h2 id="tickets-title">Bandeja de consultas <span id="total-count" class="total-count">6</span></h2><p>Una vista clara de lo que está pasando.</p></div><div class="panel-actions"><button id="import-backup" class="button subtle small"><span data-icon="upload"></span>Importar</button><button id="export-backup" class="button subtle small"><span data-icon="download"></span>Exportar JSON</button></div></div>
+        <div class="filters"><div class="status-tabs" aria-label="Filtrar por estado"><button class="status-tab active" data-status="" aria-pressed="true">Todas</button><button class="status-tab" data-status="abierta" aria-pressed="false">Abiertas</button><button class="status-tab" data-status="en_curso" aria-pressed="false">En curso</button><button class="status-tab" data-status="resuelta" aria-pressed="false">Resueltas</button></div><div class="filter-fields"><label class="search"><span data-icon="search"></span><span class="sr-only">Buscar consultas</span><input id="search" type="search" placeholder="Buscar por asunto, persona o ID…" maxlength="120"></label><label><span class="sr-only">Filtrar por prioridad</span><select id="priority-filter"><option value="">Todas las prioridades</option value="alta">Prioridad alta</option><option value="media">Prioridad media</option><option value="baja">Prioridad baja</option></select></label><label><span class="sr-only">Filtrar por categoría</span><select id="category-filter"><option value="">Todas las categorías</option></select></label></div></div>
+        <div class="list-toolbar"><span id="result-count" role="status" aria-live="polite"></span><label>Ordenar por <select id="sort"><option value="recent">Más recientes</option><option value="priority">Prioridad</option></select></label></div>
+        <div class="table-scroll"><table><caption class="sr-only">Consultas e incidencias. Abre un asunto para ver su detalle.</caption><thead><tr><th scope="col">CONSULTA</th><th scope="col">CATEGORÍA</th><th scope="col">PRIORIDAD</th><th scope="col">ESTADO</th><th scope="col">REGISTRADA</th><th scope="col"><span class="sr-only">Abrir detalle</span></th></tr></thead><tbody id="ticket-rows"></tbody></table></div>
+        <div id="empty-state" class="empty-state" hidden><span data-icon="search"></span><h3>No hay consultas con estos filtros</h3><p>Prueba otra búsqueda o vuelve a mostrar todas las consultas.</p><button id="clear-filters" class="button secondary">Limpiar filtros</button></div>
+        <div class="panel-footer"><span><span class="dot" aria-hidden="true"></span>Datos de ejemplo. Guardados solo en este navegador.</span><button id="reset-demo" class="text-button">Restablecer demo</button></div>
+      </section>
+      <footer class="page-footer"><span>Clara Desk <span aria-hidden="true">·</span> Un proyecto de Libia María López Ballesta</span><a href="https://github.com/Nedrissa/mini-helpdesk">Ver código y documentación ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="create-dialog" aria-labelledby="create-title"><form id="create-form"><div class="dialog-heading"><div><p class="eyebrow">EMPEZAMOS POR ESCUCHAR</p><h2 id="create-title">Nueva consulta</h2></div><button type="button" class="icon-button" data-close aria-label="Cerrar nueva consulta">×</button></div><p class="muted">Describe qué necesita la persona para facilitar el seguimiento.</p><label>Asunto<input name="title" required maxlength="120" placeholder="Por ejemplo: no puedo iniciar sesión"></label><label>Persona solicitante<input name="requester" required maxlength="80" placeholder="Nombre de ejemplo"></label><div class="form-grid"><label>Categoría<select name="category" id="new-category"></select></label><label>Prioridad<select name="priority"><option value="media">Media</option><option value="alta">Alta</option><option value="baja">Baja</option></select></label></div><label>Descripción<textarea name="description" required maxlength="2000" rows="4" placeholder="Qué ocurre, desde cuándo y qué se ha comprobado…"></textarea></label><p id="create-error" class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancelar</button><button type="submit" class="button primary">Registrar consulta</button></div></form></dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><div><p id="detail-id" class="eyebrow"></p><h2 id="detail-title"></h2></div><button class="icon-button" data-close aria-label="Cerrar detalle">×</button></div><div id="detail-meta" class="detail-meta"></div><p id="detail-description" class="description"></p><form id="status-form" class="status-form"><label for="detail-status">Estado de la consulta</label><div><select id="detail-status"><option value="abierta">Abierta</option><option value="en_curso">En curso</option><option value="resuelta">Resuelta</option></select><button class="button primary small" type="submit">Guardar estado</button></div></form><h3 class="history-title">Historial y notas</h3><ol id="history" class="history"></ol><form id="note-form"><label for="new-note">Añadir nota de seguimiento</label><textarea id="new-note" rows="3" required maxlength="1000" placeholder="Comprobaciones realizadas, respuesta o siguiente paso…"></textarea><div class="dialog-actions"><button class="button secondary" type="submit">Añadir nota</button></div></form><p id="detail-error" class="form-error" role="alert"></p></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-description"></p><div class="dialog-actions"><button class="button secondary" id="confirm-cancel">Cancelar</button><button class="button primary" id="confirm-accept">Continuar</button></div></dialog>
+  <input type="file" id="backup-file" accept=".json,application/json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="notice">Activa JavaScript para utilizar la demo. La documentación está disponible en el repositorio.</p></noscript>
+</body>
+</html>
